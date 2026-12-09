@@ -82,3 +82,40 @@ void delay_us(uint32_t micro){
 	while((TIM2->CNT- start) <= micro){}
 }
 
+//////////////////////////////////////////////
+/////////////////// PWM //////////////////////
+//////////////////////////////////////////////
+
+void PWM_Init(void){
+	/* 1. Horloges */
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+	RCC->APB1ENR |= RCC_APB1ENR_TIM3EN;
+
+	/* 2. PA6 en fonction alternative AF2 (= TIM3_CH1) */
+	GPIOA->MODER  &= ~(3U << (6*2));
+	GPIOA->MODER  |=  (2U << (6*2));        // 10 = alternate function
+	GPIOA->AFR[0] &= ~(0xFU << (6*4));
+	GPIOA->AFR[0] |=  (2U   << (6*4));      // AF2 ; AFR[0] = broches 0-7, AFR[1] = 8-15
+
+	/* 3. Fréquence : 16 MHz / (PSC+1) / (ARR+1) = 16 MHz / 16 / 1000 = 1 kHz */
+	TIM3->PSC  = 16 - 1;                     // compteur à 1 MHz
+	TIM3->ARR  = 1000 - 1;                   // période de 1000 µs
+
+	/* 4. Rapport cyclique : CCR1 / (ARR+1) */
+	TIM3->CCR1 = 500;                        // 50 %
+
+	/* 5. Canal 1 en mode PWM 1 */
+	TIM3->CCMR1 &= ~TIM_CCMR1_OC1M;
+	TIM3->CCMR1 |= (6U << TIM_CCMR1_OC1M_Pos);   // 110 = PWM mode 1
+	TIM3->CCMR1 |= TIM_CCMR1_OC1PE;              // préchargement de CCR1
+	TIM3->CCER  |= TIM_CCER_CC1E;                // sortie du canal activée
+
+	/* 6. Démarrage */
+	TIM3->CR1 |= TIM_CR1_ARPE;
+	TIM3->EGR  = TIM_EGR_UG;                 // charge PSC/ARR/CCR
+	TIM3->CR1 |= TIM_CR1_CEN;
+}
+
+void PWM_SetDuty(uint16_t duty_pourmille){   // 0 à 1000
+	TIM3->CCR1 = duty_pourmille;
+}

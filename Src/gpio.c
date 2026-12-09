@@ -10,6 +10,13 @@ void GPIO_Init(void){
 	/* GPIO Init */
 	GPIOA->MODER |= OUTPUT_MODE <<10;		// PA5 Output LED
 	GPIOC->MODER |= INPUT_MODE	<< 26;		// PC13 Input Push-Button
+
+	GPIOA->MODER &= ~(3U <<(8*2));
+	GPIOA->MODER |= (1U <<(8*2));
+
+	GPIOA->OTYPER |= (1U << 8);
+
+	GPIO_Pullup(GPIOA,8);
 }
 
 

@@ -1,36 +1,31 @@
-#include <stdint.h>
-#include <stm32f446xx.h>
 #include <stdio.h>
-#include "main.h"
 #include "gpio.h"
 #include "usart.h"
 #include "timer.h"
 #include "util.h"
+#include "Application.h"
 
-#include <ONEWIRE.h>
-#include <DS18B20.h>
+int main(void){
 
-int main(void)
-{
-
-	ONEWIRE_PINOUT Capteur_Temperature;
-	Capteur_Temperature.port = GPIOA;
-	Capteur_Temperature.pin = 8;
-
-	float Temperature = 0;
+	ONEWIRE_PINOUT capteur = { .port = GPIOA, .pin = 8 };
+	float    temperature;
+	uint16_t rapport;
 
 	FPU_Init();
 	GPIO_Init();
 	TIM2_Init();
 	USART2_Init();
 	SYSTICK_Init();
-
-	Temperature = DS18B20_GetTemperature(&Capteur_Temperature);
-	printf("Temperature received : %f\n\r",Temperature);
+	App_Init(&capteur);
 
 	while(1){
 		SYSTICK_Delay(1000);
-		GPIOA->ODR ^= 1<<5;
-		printf("Hello\r\n");
+		App_Blinking_Led();
+
+		temperature = App_Temperature(&capteur);
+		rapport     = App_Luminosite(temperature, 23, 25);
+
+		printf("Temperature : %.2f C\n\r", temperature);
+		printf("Rapport cyclique : %d.%d %%\n\r", rapport / 10, rapport % 10);
 	}
 }

@@ -32,10 +32,10 @@ uint8_t ONEWIRE_Reset(ONEWIRE_PINOUT* onewire_Pinout){
 
 void ONEWIRE_WriteByte(ONEWIRE_PINOUT* onewire_Pinout, uint8_t data){
 
-	uint16_t ibcl = 0;
+	int16_t ibcl = 0;
 
 	for (ibcl = 0; ibcl<8; ibcl++){
-		if((data & (1<<ibcl))==1){
+		if(data & (1u <<ibcl)){
 			ONEWIRE_Writebit1(onewire_Pinout);
 		}
 		else{
@@ -44,17 +44,19 @@ void ONEWIRE_WriteByte(ONEWIRE_PINOUT* onewire_Pinout, uint8_t data){
 	}
 }
 
-uint8_t ONEWIRE_ReadByte(ONEWIRE_PINOUT* onewire_Pinout){
+int8_t ONEWIRE_ReadByte(ONEWIRE_PINOUT* onewire_Pinout){
 
-	uint8_t byte = 0;
+	int8_t byte = 0;
 
-	for(uint8_t ibcl = 0; ibcl < 8; ibcl++){
+	for(int8_t ibcl = 0; ibcl < 8; ibcl++){
 		if(ONEWIRE_Readbit(onewire_Pinout)){
 			byte |= (1 << ibcl);
 		}
 	}
 	return byte;
 }
+
+
 
 ////////////////////////////////////////////////////////////////////////////
 
@@ -79,9 +81,9 @@ static void ONEWIRE_Writebit1(ONEWIRE_PINOUT* onewire_Pinout){
 static uint8_t ONEWIRE_Readbit(ONEWIRE_PINOUT* onewire_Pinout){
 	uint8_t state = 0;
 	GPIO_ResetPin(onewire_Pinout->port,onewire_Pinout->pin);
-	delay_us(6);
+	delay_us(1);
 	GPIO_SetPin(onewire_Pinout->port,onewire_Pinout->pin);
-	delay_us(9);
+	delay_us(5);
 	state = GPIO_ReadPin(onewire_Pinout->port,onewire_Pinout->pin);
 	delay_us(55);
 	return state;

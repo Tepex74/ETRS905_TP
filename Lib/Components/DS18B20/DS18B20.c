@@ -8,9 +8,9 @@
 float DS18B20_GetTemperature(ONEWIRE_PINOUT* onewire_Pinout){
 
 	uint8_t component = 0;
-	uint8_t temperature = 0;
-
-	GPIO_Pullup(GPIOA, 8);
+	uint8_t temperature_MSB = 0;
+	uint8_t temperature_LSB = 0;
+	uint16_t temperature = 0;
 
 	component = ONEWIRE_Reset(onewire_Pinout);
 
@@ -21,13 +21,17 @@ float DS18B20_GetTemperature(ONEWIRE_PINOUT* onewire_Pinout){
 
 		ONEWIRE_WriteByte(onewire_Pinout,0xCC);
 		ONEWIRE_WriteByte(onewire_Pinout,0x44);
-		SYSTICK_Delay(10);
+		delay_us(94000);
+
+		ONEWIRE_Reset(onewire_Pinout);
 
 		ONEWIRE_WriteByte(onewire_Pinout,0xCC);
 		ONEWIRE_WriteByte(onewire_Pinout,0xBE);
 
 		//LSB send
-		temperature = ONEWIRE_ReadByte(onewire_Pinout);
+		temperature_LSB = ONEWIRE_ReadByte(onewire_Pinout);
+		temperature_MSB = ONEWIRE_ReadByte(onewire_Pinout);
+		temperature = (int16_t)((temperature_MSB<<8) | temperature_LSB);
 
 		//MSB send
 		//temperature |= (ONEWIRE_ReadByte()<<8);
@@ -37,6 +41,5 @@ float DS18B20_GetTemperature(ONEWIRE_PINOUT* onewire_Pinout){
 	else{
 		printf("Component not detected\n\r");
 	}
-	GPIO_Nopull(GPIOA, 8);
-	return (float)temperature/4;
+	return (float)temperature;
 }

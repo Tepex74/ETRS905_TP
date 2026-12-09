@@ -1,6 +1,6 @@
 ################################################################################
 # Automatically-generated file. Do not edit!
-# Toolchain: GNU Tools for STM32 (14.3.rel1)
+# Toolchain: GNU Tools for STM32 (13.3.rel1)
 ################################################################################
 
 # Add inputs and outputs from these tool invocations to the build variables 
@@ -16,7 +16,7 @@ C_DEPS += \
 
 # Each subdirectory must supply rules for building sources it contributes
 Lib/Protocols/ONEWIRE/%.o Lib/Protocols/ONEWIRE/%.su Lib/Protocols/ONEWIRE/%.cyclo: ../Lib/Protocols/ONEWIRE/%.c Lib/Protocols/ONEWIRE/subdir.mk
-	arm-none-eabi-gcc "$<" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -c -I"C:/Users/Depierre Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Inc" -I"C:/Users/Depierre Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Lib/Components/DS18B20" -I"C:/Users/Depierre Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Lib/Protocols/I2C" -I"C:/Users/Depierre Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Lib/Protocols/ONEWIRE" -I"C:/Users/Depierre Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Lib/Protocols/SPI" -I"C:/Users/Depierre Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Device/ST/STM32F4xx/Include" -I"C:/Users/Depierre Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include" -I"C:/Users/Depierre Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Lib/Components/SX1272" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -ftls-model=local-exec -MMD -MP -MF"$(@:%.o=%.d)" -MT"$@" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "$@"
+	arm-none-eabi-gcc "$<" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -c -I"D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Inc" -I"D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Lib/Components/DS18B20" -I"D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Lib/Protocols/I2C" -I"D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Lib/Protocols/ONEWIRE" -I"D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Lib/Protocols/SPI" -I"D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Device/ST/STM32F4xx/Include" -I"D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include" -I"D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Lib/Components/SX1272" -I"D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Lib/Application" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"$(@:%.o=%.d)" -MT"$@" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "$@"
 
 clean: clean-Lib-2f-Protocols-2f-ONEWIRE
 

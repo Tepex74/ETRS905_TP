@@ -13,6 +13,6 @@ uint8_t ONEWIRE_Reset(ONEWIRE_PINOUT* onewire_Pinout);
 
 void ONEWIRE_WriteByte(ONEWIRE_PINOUT* onewire_Pinout, uint8_t data);
 
-uint8_t ONEWIRE_ReadByte(ONEWIRE_PINOUT* onewire_Pinout);
+int8_t ONEWIRE_ReadByte(ONEWIRE_PINOUT* onewire_Pinout);
 
 #endif

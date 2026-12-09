@@ -1,19 +1,19 @@
 Lib/Protocols/SPI/SPI.o: ../Lib/Protocols/SPI/SPI.c \
  ../Lib/Protocols/SPI/spi.h \
- C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h \
- C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/core_cm4.h \
- C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/cmsis_version.h \
- C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/cmsis_compiler.h \
- C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/cmsis_gcc.h \
- C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/mpu_armv7.h \
- C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h \
- C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Inc/gpio.h
+ D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h \
+ D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/core_cm4.h \
+ D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/cmsis_version.h \
+ D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/cmsis_compiler.h \
+ D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/cmsis_gcc.h \
+ D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/mpu_armv7.h \
+ D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h \
+ D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Inc/gpio.h
 ../Lib/Protocols/SPI/spi.h:
-C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h:
-C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/core_cm4.h:
-C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/cmsis_version.h:
-C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/cmsis_compiler.h:
-C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/cmsis_gcc.h:
-C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Include/mpu_armv7.h:
-C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h:
-C:/Users/Depierre\ Alan.DESKTOP-OSF3G3T/STM32CubeIDE/workspace_2.1.0/ETRS905_TP/Inc/gpio.h:
+D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h:
+D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/core_cm4.h:
+D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/cmsis_version.h:
+D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/cmsis_compiler.h:
+D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/cmsis_gcc.h:
+D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Include/mpu_armv7.h:
+D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h:
+D:/Users/user/Downloads/ETRS905_TP-main/ETRS905_TP-main/Inc/gpio.h:
