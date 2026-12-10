@@ -1,3 +1,4 @@
-../Lib/Application/Application.c:3:7:App_Temperature	16	static
-../Lib/Application/Application.c:7:6:App_Blinking_Led	8	static
-../Lib/Application/Application.c:11:10:App_Change_Luminosite	24	static
+../Lib/Application/Application.c:9:6:App_Init	16	static
+../Lib/Application/Application.c:15:7:App_Temperature	24	static
+../Lib/Application/Application.c:21:10:App_Luminosite	24	static
+../Lib/Application/Application.c:34:6:App_Blinking_Led	8	static

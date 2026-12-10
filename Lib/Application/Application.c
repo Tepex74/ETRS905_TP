@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "Application.h"
+#include "OneWire.h"
 #include "DS18B20.h"
 #include "gpio.h"
 #include "timer.h"
@@ -7,7 +8,7 @@
 /* Wrapper d'initialisation : toute la config matérielle de l'appli */
 void App_Init(ONEWIRE_PINOUT* capteur){
 	PWM_Init();
-	ONEWIRE_Init(capteur);
+	ONEWIRE_Reset(capteur);
 }
 
 /* Wrapper du capteur : renvoie directement des °C */
